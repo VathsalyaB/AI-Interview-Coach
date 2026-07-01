@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Evaluation</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Feedback</h1>
+
+{% for feedback in feedbacks %}
+
+<h2>Question {{ loop.index }}</h2>
+
+<pre>{{ feedback }}</pre>
+
+<hr>
+
+{% endfor %}
+<a href="/">
+
+<button>
+
+Start New Interview
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

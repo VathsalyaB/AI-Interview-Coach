@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Coach</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🤖 AI Interview Coach</h1>
+
+        <p class="subtitle">
+            Personalized Resume-Based Interview Practice
+        </p>
+
+        <p>
+            Question {{ question_no }} of {{ total }}
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar"
+                 style="width: {{ (question_no / total) * 100 }}%;">
+            </div>
+        </div>
+
+        <div class="question-card">
+
+            <h2>Interview Question</h2>
+
+            <p class="question">
+                {{ question }}
+            </p>
+
+        </div>
+
+        <form action="/evaluate" method="POST">
+
+            <input type="hidden"
+                   name="question"
+                   value="{{ question }}">
+
+            <textarea
+                name="answer"
+                placeholder="Type your answer here..."
+                required></textarea>
+
+            <button type="submit">
+                Submit Answer →
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
